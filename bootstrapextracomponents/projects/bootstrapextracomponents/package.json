@@ -1,12 +1,14 @@
 {
   "name": "@servoy/bootstrapextracomponents",
+  "exports": {
+    ".": "./src/public-api.ts"
+  },
   "version": "2026.9.2-pre",
   "dependencies": {
    "@servoy/jw-bootstrap-switch-ng2": "^22",
     "@ng-bootstrap/ng-bootstrap": "^21",
     "@popperjs/core": "<3",
-    "bootstrap": "<6",
-    "tslib": "*"
+    "bootstrap": "<6"
   },
   "license": "MIT",
   "repository": {

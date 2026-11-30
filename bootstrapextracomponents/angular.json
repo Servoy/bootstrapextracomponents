@@ -9,18 +9,30 @@
     "@servoy/bootstrapextracomponents": {
       "projectType": "library",
       "root": "projects/bootstrapextracomponents",
-      "sourceRoot": "projects/bootstrapextracomponents/src",
+      "sourceRoot": "projects/bootstrapextracomponents",
       "prefix": "lib",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
           "options": {
             "tsConfig": "projects/bootstrapextracomponents/tsconfig.lib.json",
-            "project": "projects/bootstrapextracomponents/ng-package.json"
+            "outputPath": "dist/servoy/bootstrapextracomponents",
+            "assets": [
+              "projects/bootstrapextracomponents/assets"
+            ],
+            "allowedNonPeerDependencies": [
+              "jw-bootstrap-switch-ng2",
+              "@ng-bootstrap/ng-bootstrap",
+              "@popperjs/core",
+              "bootstrap"
+            ]
           },
           "configurations": {
             "production": {
               "tsConfig": "projects/bootstrapextracomponents/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "compilationMode": "full"
             }
           }
         },
