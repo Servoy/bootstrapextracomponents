@@ -198,6 +198,11 @@ export class ServoyBootstrapExtraNavbar extends ServoyBaseComponent<HTMLDivEleme
 			//skip simple click in Input
 			return;
 		}
+		if (event.type === 'click' && $target.closest('.dropdown-menu .dropdown-item')) {
+			//submenu items are already handled on mousedown, the click that follows bubbles up to the navbar ul;
+			//handling it again would call onMenuItemClicked/onAction twice when the menu stays open (#50)
+			return;
+		}
 
 		/** adjust fixed position of navbar dropdown when right aligned */
 

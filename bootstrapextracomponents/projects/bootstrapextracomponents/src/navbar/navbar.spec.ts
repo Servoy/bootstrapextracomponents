@@ -51,6 +51,47 @@ describe('ServoyBootstrapExtraNavbar', () => {
         expect(component.getNativeElement()).toBeInstanceOf(HTMLElement);
     });
 
+    describe('#50: submenu item click', () => {
+        const withSubMenu = () => [{
+            ...defaultMenuItems[0], itemId: 'parent', text: 'Parent',
+            subMenuItems: [
+                { itemId: 'sub1', text: 'Sub 1', enabled: true, userData: { a: 1 }, isDivider: false, styleClass: '', iconName: null },
+                { itemId: 'sub2', text: 'Sub 2', enabled: true, userData: { a: 2 }, isDivider: false, styleClass: '', iconName: null }
+            ]
+        }];
+
+        const subItem = (id: string) => fixture.nativeElement.querySelector(`.dropdown-menu a.dropdown-item[data-menu-item-id="${id}"]`) as HTMLElement;
+
+        it('calls onMenuItemClicked only once for a mousedown + click on a submenu item', async () => {
+            const onMenuItemClicked = vi.fn();
+            fixture.componentRef.setInput('menuItems', withSubMenu());
+            fixture.componentRef.setInput('onMenuItemClicked', onMenuItemClicked);
+            fixture.detectChanges();
+            await fixture.whenStable();
+
+            const item = subItem('sub2');
+            expect(item).not.toBeNull();
+            // a real click is a mousedown followed by a click; the click bubbles up to the navbar ul
+            item.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+            item.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+
+            expect(onMenuItemClicked).toHaveBeenCalledTimes(1);
+            expect(onMenuItemClicked.mock.calls[0][1].itemId).toBe('sub2');
+        });
+
+        it('still handles a click on a top level menu item', async () => {
+            const onMenuItemClicked = vi.fn();
+            fixture.componentRef.setInput('onMenuItemClicked', onMenuItemClicked);
+            fixture.detectChanges();
+            await fixture.whenStable();
+
+            const item = fixture.nativeElement.querySelector('a.svy-navbar-item[data-menu-item-id="2"]') as HTMLElement;
+            item.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+            expect(onMenuItemClicked).toHaveBeenCalledTimes(1);
+            expect(onMenuItemClicked.mock.calls[0][1].itemId).toBe('2');
+        });
+    });
+
     it('should render menu items', async () => {
         const items = fixture.nativeElement.querySelectorAll('a.svy-navbar-item');
         expect(items.length).toBeGreaterThan(0);
